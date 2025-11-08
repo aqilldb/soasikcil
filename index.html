@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqil Assistant - Chat Bersama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Toggle Button -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Menu Chat</h2>
+            <p class="sidebar-subtitle">Pilih mode percakapan</p>
+        </div>
+        <div class="sidebar-content">
+            <div class="chat-mode-selector">
+                <div class="chat-mode active" data-mode="private">
+                    <div class="mode-icon">💬</div>
+                    <div class="mode-info">
+                        <div class="mode-title">Chat Pribadi</div>
+                        <div class="mode-description">Chat dengan Assistant Aqil</div>
+                    </div>
+                </div>
+                <div class="chat-mode" data-mode="public">
+                    <div class="mode-icon">🌐</div>
+                    <div class="mode-info">
+                        <div class="mode-title">Chat Publik</div>
+                        <div class="mode-description">Chat dengan semua pengguna</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="sidebar-button" id="clearChatButton">
+                    <svg class="button-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 6H5L6 20H18L19 6Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 6V4H15V6" stroke="currentColor" stroke-width="2"/>
+                        <path d="M3 6H21" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Clear Chat
+                </button>
+                <a href="https://wa.me/62881036032734" class="sidebar-button" target="_blank">
+                    <svg class="button-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="currentColor"/>
+                        <path d="M12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6Z" fill="white"/>
+                        <path d="M12 8C9.79 8 8 9.79 8 12C8 14.21 9.79 16 12 16C14.21 16 16 14.21 16 12C16 9.79 14.21 8 12 8Z" fill="currentColor"/>
+                    </svg>
+                    Author
+                </a>
+            </div>
+
+            <!-- Username Setup -->
+            <div class="username-setup" id="usernameSetup">
+                <div class="setup-title">Masukkan Nama Anda</div>
+                <p class="setup-description">Nama ini akan digunakan di chat publik dan tidak bisa diubah</p>
+                <input type="text" class="username-input" id="usernameInput" placeholder="Ketik nama Anda..." maxlength="20">
+                <button class="setup-button" id="saveUsername">Simpan Nama</button>
+            </div>
+
+            <!-- User Info -->
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div class="user-name" id="displayUsername"></div>
+                    <div class="user-status">Online</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header dengan Navbar -->
+        <div class="header">
+            <div class="header-left">
+                <div class="chat-mode-indicator">
+                    <span class="mode-badge" id="modeBadge">💬 Chat Pribadi</span>
+                </div>
+            </div>
+            
+            <div class="navbar">
+                <div class="model-badge">Assistant Aqil</div>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container" id="chatContainer">
+            <!-- Welcome Screen (akan hilang saat chat dimulai) -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <img src="https://files.catbox.moe/7atg02.jpg" alt="Aqil Assistant" class="profile-image">
+                <h2 class="welcome-title">Halo! Saya Assistant Aqil</h2>
+                <p class="welcome-subtitle">
+                    Saya di sini untuk membantu Anda! Pilih mode chat di sidebar menu.
+                </p>
+            </div>
+            
+            <!-- Chat messages will be added here dynamically -->
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <!-- Format Toolbar -->
+            <div class="format-toolbar">
+                <button class="format-button" data-format="**teks tebal**">Bold</button>
+                <button class="format-button" data-format="*teks miring*">Italic</button>
+                <button class="format-button" data-format="`kode`">Code</button>
+                <button class="format-button" data-format="- item list">List</button>
+            </div>
+            
+            <!-- Image Preview -->
+            <div class="image-preview-container" id="imagePreviewContainer"></div>
+            
+            <div class="input-wrapper">
+                <textarea 
+                    class="input-box" 
+                    id="userInput" 
+                    placeholder="Ketik pesan Anda atau kirim gambar..." 
+                    rows="1"
+                ></textarea>
+                <div class="input-buttons">
+                    <input type="file" class="file-input" id="fileInput" accept="image/*">
+                    <button class="attach-button" id="attachButton">
+                        <svg class="attach-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21.44 11.05L12.25 20.24C11.1242 21.3658 9.59723 21.9983 8.00505 21.9983C6.41286 21.9983 4.88589 21.3658 3.76005 20.24C2.6342 19.1142 2.00171 17.5872 2.00171 15.995C2.00171 14.4028 2.6342 12.8759 3.76005 11.75L12.33 3.18C13.0842 2.4258 14.1159 2 15.19 2C16.2642 2 17.2959 2.4258 18.05 3.18C18.8042 3.9342 19.23 4.9659 19.23 6.04C19.23 7.1141 18.8042 8.1458 18.05 8.9L9.46005 17.48C9.07226 17.8678 8.52651 18.089 7.95505 18.089C7.38358 18.089 6.83783 17.8678 6.45005 17.48C6.06226 17.0922 5.84109 16.5465 5.84109 15.975C5.84109 15.4035 6.06226 14.8578 6.45005 14.47L15.64 5.28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="send-button" id="sendButton">
+                        <svg class="send-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
